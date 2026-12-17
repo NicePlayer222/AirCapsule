@@ -1,0 +1,14 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.ini
+*.log
+*.dpapi
+*.json
+.env*
+*.lnk
+*.bak
+local_start.py
+dist/
+build/
