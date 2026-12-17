@@ -1,0 +1,25 @@
+AirCapsule 0.1.0 for Windows x64
+https://github.com/NicePlayer222/AirCapsule
+
+This archive contains the MIT-licensed application and separately licensed
+components. See LICENSE, LICENSE.xiaomi-cloud, _internal/glass/LICENSE and
+licenses/ for the license texts. Source for this application:
+https://github.com/NicePlayer222/AirCapsule/tree/v0.1.0
+
+Qt 6.12.1, PySide6 Essentials and Shiboken6 6.12.1 are used unmodified
+as dynamically loaded libraries under LGPLv3. You may replace these shared
+libraries with compatible modified versions and reverse engineer the
+application for debugging modifications to the libraries.
+Qt and Qt for Python source, including build instructions:
+https://download.qt.io/archive/qt/6.12/6.12.1/
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.12.1
+https://code.qt.io/cgit/qt/qtbase.git/tag/?h=v6.12.1
+https://code.qt.io/cgit/qt/qtsvg.git/tag/?h=v6.12.1
+https://doc.qt.io/qt-6/qtmodules.html
+
+The Python runtime, PyInstaller bootloader, PyCryptodome, Requests and
+their dependencies are distributed under their respective licenses.
+Certifi CA bundle source: https://github.com/certifi/python-certifi
+OpenSSL: https://www.openssl.org/ (Apache-2.0).
+No affiliation with Xiaomi, Qt or the referenced upstream projects.

@@ -1,8 +1,20 @@
 # AirCapsule · 净化胶囊
 
+[**下载 Windows x64 免安装包**](https://github.com/NicePlayer222/AirCapsule/releases/download/v0.1.0/AirCapsule-v0.1.0-windows-x64.zip)　·　[最新版本](https://github.com/NicePlayer222/AirCapsule/releases/latest)　·　[设备支持与型号对照](docs/COMPATIBILITY.md)
+
 在 Windows 桌面点一下，让小米空气净化器 2 提高风量。到点自动回到米家自动模式，也可以随时提前结束。
 
 ![从上到下为月光紫、霓虹夜、日落橘、薄荷绿。左列为待机，右列为运行中。](docs/themes.png)
+
+## 快速开始
+
+**目前仅支持小米空气净化器 2（`zhimi.airpurifier.m1`）。** 购买名称相同的机器也可能有不同的型号标识，详见[设备支持页](docs/COMPATIBILITY.md)。
+
+1. 在 [Releases](https://github.com/NicePlayer222/AirCapsule/releases/latest) 的 Assets 中下载 `AirCapsule-v0.1.0-windows-x64.zip`，免装 Python。
+2. 将 ZIP **完整解压**到本地文件夹，保留旁边的 `_internal` 目录。双击 `AirCapsule.exe`。
+3. 首次使用按下方说明扫码。默认抽风 5 分钟，右键托盘图标可更改时长与配色。
+
+首版使用 Windows 11 x64 验证，未进行代码签名。可用 PowerShell 的 `Get-FileHash .\AirCapsule-v0.1.0-windows-x64.zip -Algorithm SHA256` 与发布页校验值对比。
 
 ## 为什么做这个小工具
 
@@ -19,7 +31,7 @@
 <img src="docs/pairing.png" width="340" alt="米家扫码连接窗口，示例中的登录二维码已隐藏">
 
 1. 先在手机米家 App 中添加净化器，确认能正常控制。扫码绑定目前支持**中国大陆区**。
-2. 按下方步骤安装并启动 AirCapsule，电脑会显示小米登录二维码。
+2. 按快速开始或源码运行步骤启动 AirCapsule，电脑会显示小米登录二维码。
 3. 打开手机米家 App 的「扫一扫」，扫描**自己电脑上**的二维码，核对登录提示并在手机上确认。请勿分享登录二维码。
 4. 在电脑上选择净化器。多台同型号设备可对照米家「网络信息」里的 MAC 地址末尾。若 IP 地址缺失或已变化，按米家当前显示的局域网 IP 填写。
 5. 点「验证并连接」。程序会核对型号、MAC 和设备状态，成功后显示胶囊。右键托盘图标可重新连接。
@@ -28,7 +40,7 @@
 
 若二维码过期，点击「刷新二维码」。若净化器重置、换网或令牌失效，重新绑定。扫码使用非官方适配的接口，可能随小米服务调整而变化。已有设备令牌的用户也可以选择「手动连接」，填写 IPv4 地址和 32 位十六进制 miIO Token。
 
-## 安装与运行
+## 从源码运行（可选）
 
 - Windows 10/11，推荐 64 位 Python 3.12–3.14。开发与真机验证环境为 Windows 11、Python 3.14。
 - 当前仅支持小米空气净化器 2（型号标识 `zhimi.airpurifier.m1`）。电脑和设备需要在同一可互访的局域网，使用 UDP 54321。
