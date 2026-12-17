@@ -12,11 +12,26 @@
 
 这个工具只控制风量，不检测烟雾，也不能判断空气是否已经净化完毕。
 
-## 使用前
+## 米家扫码绑定，之后局域网控制
+
+第一次使用，手机在米家 App 内确认登录即可。无需在电脑上填写小米账号、密码，也无需自己查找和复制 Token。已绑定的设备通常可以直接复用，电脑重启后重新打开程序即可。
+
+<img src="docs/pairing.png" width="340" alt="米家扫码连接窗口，示例中的登录二维码已隐藏">
+
+1. 先在手机米家 App 中添加净化器，确认能正常控制。扫码绑定目前支持**中国大陆区**。
+2. 按下方步骤安装并启动 AirCapsule，电脑会显示小米登录二维码。
+3. 打开手机米家 App 的「扫一扫」，扫描**自己电脑上**的二维码，核对登录提示并在手机上确认。请勿分享登录二维码。
+4. 在电脑上选择净化器。多台同型号设备可对照米家「网络信息」里的 MAC 地址末尾。若 IP 地址缺失或已变化，按米家当前显示的局域网 IP 填写。
+5. 点「验证并连接」。程序会核对型号、MAC 和设备状态，成功后显示胶囊。右键托盘图标可重新连接。
+
+扫码时需要联网。程序通过小米账号服务临时取得登录会话，在本机读取家庭和设备列表，仅显示兼容的净化器。登录二维码、账号会话和云端设备列表不写入文件。程序使用 Windows DPAPI 加密保存所选设备的 miIO 令牌，IP 地址和界面偏好单独保存在本机。日常控制走局域网，无需持续登录云端。
+
+若二维码过期，点击「刷新二维码」。若净化器重置、换网或令牌失效，重新绑定。扫码使用非官方适配的接口，可能随小米服务调整而变化。已有设备令牌的用户也可以选择「手动连接」，填写 IPv4 地址和 32 位十六进制 miIO Token。
+
+## 安装与运行
 
 - Windows 10/11，推荐 64 位 Python 3.12–3.14。开发与真机验证环境为 Windows 11、Python 3.14。
 - 当前仅支持小米空气净化器 2（型号标识 `zhimi.airpurifier.m1`）。电脑和设备需要在同一可互访的局域网，使用 UDP 54321。
-- 需要提前准备自己的设备 IPv4 地址与 32 位十六进制 miIO Token。Token 是设备令牌，不能填写小米账号密码。程序未内置米家扫码取令牌功能。
 - 请勿同时运行其他会自动调档的程序。
 
 下载并解压源码，在项目目录打开 PowerShell，执行以下命令。
@@ -27,7 +42,7 @@ python -m venv .venv
 .\AirCapsule.cmd
 ```
 
-首次启动时填写设备信息。程序会核对型号和状态，成功后使用 Windows DPAPI 在当前用户下加密保存设备令牌。以后双击 `AirCapsule.cmd` 即可。程序不会设置开机自启。
+首次启动按上面的扫码步骤连接。以后双击 `AirCapsule.cmd` 即可。程序不会设置开机自启。
 
 ## 操作
 
@@ -52,8 +67,10 @@ python -m venv .venv
 
 ## 开发与致谢
 
-在完成安装后运行 `.\.venv\Scripts\python.exe -m unittest -v test_breeze`。测试使用模拟设备，不向真实设备发指令。
+在完成安装后运行 `.\.venv\Scripts\python.exe -m unittest -v`。测试使用模拟设备，不向真实设备发指令。
 
 项目采用 MIT 许可。局域网通信模块 `miio_lan.py` 改编自 [WuY11111/purifier-bridge](https://github.com/WuY11111/purifier-bridge) 0.3.1，保留了[上游许可](LICENSE)，移除了扫描工具。界面使用 [PySide6](https://doc.qt.io/qtforpython-6/)，线条图标来自 [Lucide](https://lucide.dev/)，见[图标许可](glass/LICENSE)。字体使用系统本地字体，未分发字体文件。
+
+扫码登录和云端设备列表读取改编自 [Piotr Machowski 的 Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)，见[原项目 MIT 许可](LICENSE.xiaomi-cloud)。AirCapsule 将扫码、设备筛选、局域网身份核验、加密保存和定时调速串成一套桌面操作流程。
 
 本项目为独立开发的非官方工具，与小米公司无隶属关系。

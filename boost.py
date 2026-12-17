@@ -47,6 +47,21 @@ def setup(settings, force=False):
     address = settings.value("address", "")
     if not force and address and vault.path.exists():
         return True
+    from pairing import PairDialog
+
+    picker = PairDialog()
+    if picker.exec():
+        _, _, mac, token = picker.items[picker.devices.currentIndex()]
+        try:
+            bind(settings, picker.ip.text().strip(), token, mac)
+            return True
+        except Exception:
+            QMessageBox.warning(None, "验证未通过", "请检查设备地址和局域网连接，旧绑定未被替换。")
+            return False
+        finally:
+            picker.items.clear()
+    if not picker.manual:
+        return False
     dialog = QDialog()
     dialog.setWindowTitle("AirCapsule · 连接净化器")
     form = QFormLayout(dialog)
@@ -65,19 +80,7 @@ def setup(settings, force=False):
     form.addRow(buttons)
     while dialog.exec():
         try:
-            host = ipaddress.IPv4Address(ip.text().strip())
-            if not host.is_private or host.is_loopback or host.is_unspecified:
-                raise ValueError()
-            token = key.text().strip()
-            if not re.fullmatch("[0-9A-Fa-f]{32}", token):
-                raise ValueError()
-            d = miio_lan.MiioDevice(str(host), token, timeout=1.3)
-            if d.info().get("model") != "zhimi.airpurifier.m1":
-                raise ValueError()
-            status(d)
-            vault.store(token)
-            address = str(host)
-            settings.setValue("address", address)
+            bind(settings, ip.text().strip(), key.text().strip())
             return True
         except Exception:
             QMessageBox.warning(
@@ -86,3 +89,26 @@ def setup(settings, force=False):
                 "请检查局域网地址、设备令牌和型号。仅支持小米空气净化器 2 (m1)。",
             )
     return False
+
+
+def bind(settings, ip, token, mac=None):
+    global address
+    host = ipaddress.IPv4Address(ip)
+    if not any(
+        host in ipaddress.IPv4Network(net)
+        for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+    ):
+        raise ValueError()
+    if not re.fullmatch("[0-9A-Fa-f]{32}", token):
+        raise ValueError()
+    d = miio_lan.MiioDevice(str(host), token, timeout=1.3)
+    info = d.info()
+    if info.get("model") != "zhimi.airpurifier.m1":
+        raise ValueError()
+    if mac and info.get("mac", "").lower().replace("-", ":") != mac.lower().replace("-", ":"):
+        raise ValueError()
+    status(d)
+    vault.store(token)
+    address = str(host)
+    settings.setValue("address", address)
+    settings.sync()
