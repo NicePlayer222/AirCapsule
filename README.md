@@ -81,8 +81,14 @@ python -m venv .venv
 
 在完成安装后运行 `.\.venv\Scripts\python.exe -m unittest -v`。测试使用模拟设备，不向真实设备发指令。
 
-项目采用 MIT 许可。局域网通信模块 `miio_lan.py` 改编自 [WuY11111/purifier-bridge](https://github.com/WuY11111/purifier-bridge) 0.3.1，保留了[上游许可](LICENSE)，移除了扫描工具。界面使用 [PySide6](https://doc.qt.io/qtforpython-6/)，线条图标来自 [Lucide](https://lucide.dev/)，见[图标许可](glass/LICENSE)。字体使用系统本地字体，未分发字体文件。
+局域网通信模块 `miio_lan.py` 改编自 [WuY11111/purifier-bridge](https://github.com/WuY11111/purifier-bridge) 0.3.1，保留了[上游许可](LICENSE)，移除了扫描工具。界面使用 [PySide6](https://doc.qt.io/qtforpython-6/)，线条图标来自 [Lucide](https://lucide.dev/)，见[图标许可](glass/LICENSE)。字体使用系统本地字体，未分发字体文件。
 
 扫码登录和云端设备列表读取改编自 [Piotr Machowski 的 Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)，见[原项目 MIT 许可](LICENSE.xiaomi-cloud)。AirCapsule 将扫码、设备筛选、局域网身份核验、加密保存和定时调速串成一套桌面操作流程。
 
 本项目为独立开发的非官方工具，与小米公司无隶属关系。
+
+## 开源许可
+
+AirCapsule 采用 [MIT License](LICENSE) 开源。你可以使用、修改、分发和商用本项目。分发软件副本或其中的实质性部分时，请保留原有的版权声明和许可声明。
+
+软件按现状提供，不附带任何担保。第三方组件各自适用的许可见上方「开发与致谢」。
