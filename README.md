@@ -1,5 +1,12 @@
 # AirCapsule · 净化胶囊
 
+**简体中文** · [English](README_EN.md)
+
+[![Latest release](https://img.shields.io/github/v/release/NicePlayer222/AirCapsule?color=7156D9)](https://github.com/NicePlayer222/AirCapsule/releases/latest)
+[![Release downloads](https://img.shields.io/github/downloads/NicePlayer222/AirCapsule/total?color=3866AC)](https://github.com/NicePlayer222/AirCapsule/releases)
+[![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-1674BA)](https://github.com/NicePlayer222/AirCapsule/releases/latest)
+[![MIT License](https://img.shields.io/badge/license-MIT-8651AA)](LICENSE)
+
 [**下载 Windows x64 免安装包**](https://github.com/NicePlayer222/AirCapsule/releases/download/v0.1.0/AirCapsule-v0.1.0-windows-x64.zip)　·　[最新版本](https://github.com/NicePlayer222/AirCapsule/releases/latest)　·　[设备支持与型号对照](docs/COMPATIBILITY.md)
 
 在 Windows 桌面点一下，让小米空气净化器 2 提高风量。到点自动回到米家自动模式，也可以随时提前结束。
